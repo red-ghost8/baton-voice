@@ -1,0 +1,92 @@
+# Settings the owner can change. Restart Jarvis afterwards: jarvis stop, then jarvis start
+
+call_me: sir
+
+# Your own Linux user. Only this user and jarvis may open the socket.
+owner: YOUR_LINUX_USER
+
+# What Whisper writes -> what the owner meant. Whole words only, longest first.
+# "when" is a normal word, so it only counts as Qwen after "ask" or "tell".
+heard_as:
+  cloud code: Claude Code
+  cloud: Claude
+  mml: LLM
+  queen: Qwen
+  gwen: Qwen
+  ask when: ask Qwen
+  tell when: tell Qwen
+  # from the owner's own 20 recordings, 25 December 2026
+  stats: status
+  pro run: PPO run
+  presume: resume
+  explain the simple reward: explain that in simpler words
+  reply buffer: replay buffer
+  reply buffers: replay buffers
+  # from phase 3, 26 December 2026
+  RL slash lab: rl-lab
+  RL lab: rl-lab
+  frozen lake: FrozenLake
+  ipseeds: episodes
+  epsuits: episodes
+  # from his 60 test sentences, 26 December 2026
+  run sex: run six
+  nrl-lab: rl-lab
+  qwet Qwen: quit Qwen
+  # from his voice test, 26 December 2026, 18:19
+  ask your Claude: ask Claude
+  ask you Claude: ask Claude
+  ask the Claude: ask Claude
+  kelvaron: kill the run
+
+# These words are also in normal sentences, so they only count at the start of a sentence
+# ("please" and "can you" may be in front) ...
+heard_at_start:
+  make a new product called: make a new project called
+  make me a new product called: make me a new project called
+  make new product called: make a new project called
+  create a new product called: create a new project called
+  start a new product called: start a new project called
+  set up a new product called: set up a new project called
+  new product called: make a new project called
+  zoom run: resume run
+
+# ... and these only if they are the whole sentence.
+heard_alone:
+  did it treat the goal: did it reach the goal
+  did the run treat the goal: did the run reach the goal
+  did the agent treat the goal: did the agent reach the goal
+  what it's loading right now: what is loaded right now
+  well it's loading right now: what is loaded right now
+  internet in the box: run it in the box
+
+# Only right after one of these names, and not after "tell", because
+# "tell Claude what I think" is a normal sentence.
+names: [Qwen, Gemma, DeepHat, Cisco, Claude, Claude Code]
+heard_after_name:
+  what I think: what it thinks
+
+# The models the owner can ask by name. think: how many tokens a model may think first, 0 = answer right away.
+# His helpers are in jarvis-agents.toml.
+workers:
+  qwen: {name: Qwen, think: 0, about: "An all-rounder for reasoning, plans and code."}
+  gemma: {name: Gemma, think: 0, about: "The largest one, good at explaining."}
+  deephat: {name: DeepHat, think: 0, about: "Made for security work and offensive testing."}
+  cisco: {name: Cisco, think: 0, about: "Made for security analysis, like findings and known weaknesses."}
+
+# Words Whisper should expect. Keep it short: it only uses the last 223 tokens.
+vocabulary: >-
+  Jarvis, Qwen, Gemma, DeepHat, Cisco, Claude, Claude Code, LLM, PPO, RL run,
+  rl-lab, checkpoint, reward, baseline, seed, config, GPU memory, replay buffer, policy,
+  value function, DQN, actor-critic, entropy, epsilon, exploration, environment, fuzzing, exploit,
+  FrozenLake, Q-table, episode, success rate.
+
+# Below or above these, Jarvis asks him to say it again instead of guessing.
+min_avg_logprob: -1.0
+max_no_speech_prob: 0.6
+
+# Hands-free. Seconds of silence.
+end_silence: 0.8          # this long means the owner is done talking
+session_silence: 60       # after this long Jarvis waits for its name again
+
+# How sure it must be that it heard "Hey Jarvis", 0 to 1. Higher means fewer false starts.
+wake_threshold: 0.6       # "Hey Travis" scored up to 0.53 in tests

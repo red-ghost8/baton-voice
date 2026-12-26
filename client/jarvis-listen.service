@@ -1,0 +1,14 @@
+# Waits for "Hey Jarvis" in the owner's own account. Switch it with: jarvis listen on | off
+[Unit]
+Description=Jarvis listener
+After=pipewire.service wireplumber.service
+
+[Service]
+ExecStart=%h/.local/bin/jarvis listener
+Restart=on-failure
+RestartSec=5
+# Only the listener itself is stopped, never a Jarvis or a run that it started
+KillMode=process
+
+[Install]
+WantedBy=default.target

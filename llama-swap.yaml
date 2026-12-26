@@ -1,0 +1,48 @@
+# One small model stays loaded, the others take turns. Started by models.py, which sets JARVIS_SWAP_KEY.
+healthCheckTimeout: 120
+startPort: 15900
+apiKeys:
+  - "${env.JARVIS_SWAP_KEY}"     # random, made by jarvisd at first start
+captureBuffer: 0                 # don't keep copies of what the owner says
+
+macros:
+  srv: >-
+    /srv/jarvis/bin/llama-server --host 127.0.0.1 --port ${PORT}
+    --gpu-layers all --fit off --parallel 1 --cache-ram 512
+    --no-ui --no-slots --cors-origins localhost --offline
+
+models:
+  jarvis:
+    cmd: ${srv} --model /srv/jarvis/models/Qwen3.5-4B-Q4_K_M.gguf --ctx-size 16384 --reasoning off
+    ttl: 0
+  qwen:
+    cmd: ${srv} --model /srv/jarvis/models/Qwen3.5-9B-Q4_K_M.gguf --ctx-size 16384
+    ttl: 600
+  gemma:
+    cmd: ${srv} --model /srv/jarvis/models/gemma-4-abliterated-12b.gguf --ctx-size 16384
+    ttl: 600
+  deephat:
+    cmd: ${srv} --model /srv/jarvis/models/DeepHat-V1-7B-Q4_K_M.gguf --ctx-size 16384
+    ttl: 600
+  cisco:
+    cmd: ${srv} --model /srv/jarvis/models/foundation-sec-1.1-8b-instruct-q4_k_m.gguf --ctx-size 16384
+    ttl: 600
+
+routing:
+  router:
+    use: group
+    settings:
+      groups:
+        brain:
+          persistent: true       # nothing may unload Jarvis
+          swap: false
+          exclusive: false
+          members: [jarvis]
+        workers:
+          swap: true             # one worker at a time
+          exclusive: true
+          members: [qwen, gemma, deephat, cisco]
+
+hooks:
+  on_startup:
+    preload: [jarvis]

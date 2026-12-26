@@ -1,0 +1,29 @@
+# private: who I am, my wishes, everything I said
+about-me.md
+wishes.md
+log/
+jobs/
+run/
+trash/
+projects/
+recordings*/
+voice-test*
+*.wav
+*.jsonl
+
+# keys and settings of this PC
+*.key
+.env
+.claude/
+
+# big or made again at any time
+models/
+*.gguf
+*.onnx
+*.bin
+models.sha256
+measured.json
+__pycache__/
+.venv/
+venv/
+*.tgz
